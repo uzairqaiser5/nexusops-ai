@@ -10,7 +10,7 @@ load_dotenv()
 
 # Initialize Google GenAI Client using Environment Variable for Security
 # Make sure GOOGLE_API_KEY is defined in your .env file!
-client = genai.Client(api_key=os.getenv("AIzaSyAEC4cy5dqi-lRD09_pq1lulgzplujx-Ik"))
+client = genai.Client(api_key=os.getenv("YOUR_GOOGLE_STUDIO_API_KEY"))
 
 # Page Styling
 st.set_page_config(page_title="NexusOps AI", page_icon="🛡️", layout="centered")
