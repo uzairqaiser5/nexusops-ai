@@ -1,0 +1,4 @@
+streamlit
+oracledb
+google-genai
+python-dotenv

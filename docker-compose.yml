@@ -1,0 +1,22 @@
+services:
+  oracle-db:
+    image: container-registry.oracle.com/database/free:latest
+    container_name: oracle-db
+    environment:
+      - ORACLE_PWD=${ORACLE_PWD}  # This MUST match your .env
+      - ORACLE_CHARACTERSET=AL32UTF8
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+      - ./init-db:/opt/oracle/scripts/setup
+
+  nexusops-app:
+    build: .
+    container_name: nexusops-app
+    depends_on:
+      oracle-db:
+        condition: service_healthy # This ensures app waits for DB to be READY
+    env_file: .env
+    ports:
+      - "8501:8501"
+volumes:
+  oracle_data:
