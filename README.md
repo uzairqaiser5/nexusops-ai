@@ -11,20 +11,19 @@ NexusOps AI: Understands that "the pod is stuck in a loop" and "CrashLoopBackOff
 
 🚀 1. Prerequisites (Docker Installation)
 Run these commands on your Amazon Linux 2023 (EC2) to prepare the environment:
-
-# Update and Install Docker
+Update and Install Docker
 sudo dnf update -y
 sudo dnf install -y docker
 sudo systemctl start docker
 sudo systemctl enable docker
 sudo usermod -aG docker ec2-user
 
-# Install Docker Compose (Modern V2)
+Install Docker Compose (Modern V2)
 mkdir -p ~/.docker/cli-plugins/
 curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 -o ~/.docker/cli-plugins/docker-compose
 chmod +x ~/.docker/cli-plugins/docker-compose
 
-# Verify Versions
+ Verify Versions
 docker buildx version
 docker compose version
 
@@ -52,12 +51,12 @@ Step 1: Configure Environment Variables
 Create a .env file in the project root:
 
 
-# Oracle Database Credentials
+ Oracle Database Credentials
 ORACLE_USER=system
 ORACLE_PWD=Uzair_DevOps_2026
 ORACLE_DSN=oracle-db:1521/FREEPDB1
 
-# Google AI Intelligence
+ Google AI Intelligence
 GOOGLE_API_KEY=YOUR_GOOGLE_AI_STUDIO_KEY_HERE
 
 
